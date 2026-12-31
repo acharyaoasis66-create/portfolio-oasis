@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oasis Acharya — Software Developer &amp; Product Builder</title>
+    <meta
+      name="description"
+      content="Portfolio of Oasis Acharya, a CSE student at BMSIT and software developer building full-stack products, AI tools, and practical applications."
+    />
+    <meta name="author" content="Oasis Acharya" />
+    <meta
+      name="keywords"
+      content="Oasis Acharya, software developer, product builder, BMSIT, computer science, portfolio, Campusly, Next.js, React, TypeScript"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Oasis Acharya" />
+    <meta property="og:title" content="Oasis Acharya — Software Developer &amp; Product Builder" />
+    <meta
+      property="og:description"
+      content="Portfolio of Oasis Acharya, a CSE student at BMSIT and software developer building full-stack products, AI tools, and practical applications."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Oasis Acharya — Software Developer &amp; Product Builder" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Oasis Acharya, a CSE student at BMSIT and software developer building full-stack products, AI tools, and practical applications."
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Oasis Acharya",
+        "jobTitle": "Software Developer and Product Builder",
+        "description": "B.Tech Computer Science and Engineering student at BMS Institute of Technology and Management exploring software engineering, AI, and entrepreneurship.",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "BMS Institute of Technology and Management"
+        },
+        "nationality": {
+          "@type": "Country",
+          "name": "Nepal"
+        },
+        "sameAs": [
+          "https://github.com/acharyaoasis66-create",
+          "https://www.linkedin.com/in/oasis-acharya-88bb903bb/"
+        ]
+      }
+    </script>
+
+    <!-- Ultra-readable pairing: Outfit (Display), DM Sans (Body), IBM Plex Mono (Data/Tabular) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('oasis-theme');
+          if (stored === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
