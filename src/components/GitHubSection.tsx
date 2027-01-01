@@ -37,40 +37,38 @@ interface CachedGitHubData {
   events: GitHubEvent[];
 }
 
-const CACHE_KEY = 'oasis-github-cache-v1';
+const CACHE_KEY = 'oasis-github-cache-v2';
 const CACHE_TTL_MS = 15 * 60 * 1000;
-
-const FEATURED_REPOS = new Set(['campusly.ai', 'thecampsuly', 'what-did-i-miss', 'syntax']);
 
 const FALLBACK_REPOS: GitHubRepo[] = [
   {
     id: 1496447578,
     name: 'campusly.ai',
-    description: 'Campusly — Student social platform with real-time messaging, Arena, events, and opportunities.',
+    description: 'Campusly',
     html_url: 'https://github.com/acharyaoasis66-create/campusly.ai',
-    homepage: 'https://campusly-tsi.vercel.app',
+    homepage: 'https://campusly-steel-beta.vercel.app',
     language: 'TypeScript',
     stargazers_count: 0,
     forks_count: 0,
-    pushed_at: '2026-12-31T15:54:03Z',
+    pushed_at: '2027-01-01T19:03:52Z',
     fork: false,
   },
   {
-    id: 2,
-    name: 'thecampsuly',
-    description: 'Campusly Next.js App Router architecture backed by Supabase SSR and PostgreSQL.',
-    html_url: 'https://github.com/acharyaoasis66-create/thecampsuly',
-    homepage: 'https://the-campusly.vercel.app',
+    id: 1519709409,
+    name: 'portfolio-oasis',
+    description: 'Portfolio',
+    html_url: 'https://github.com/acharyaoasis66-create/portfolio-oasis',
+    homepage: 'https://portfolio-oasis-chi.vercel.app',
     language: 'TypeScript',
     stargazers_count: 0,
     forks_count: 0,
-    pushed_at: '2026-12-07T17:56:15Z',
+    pushed_at: '2027-01-01T19:03:30Z',
     fork: false,
   },
   {
-    id: 3,
+    id: 1483202199,
     name: 'syntax',
-    description: 'Union Royale — Interactive play-money college fest casino night platform.',
+    description: 'A Casino Fest',
     html_url: 'https://github.com/acharyaoasis66-create/syntax',
     homepage: null,
     language: 'TypeScript',
@@ -80,10 +78,10 @@ const FALLBACK_REPOS: GitHubRepo[] = [
     fork: false,
   },
   {
-    id: 4,
+    id: 1411612728,
     name: 'what-did-i-miss',
     description:
-      'An AI-powered conversation intelligence dashboard that helps you catch up on unread chats with privacy-first local analysis.',
+      'An AI-powered conversation intelligence dashboard that helps you catch up on unread chats by surfacing key decisions, personal action items, deadlines, mentions, and important updates. Built with a privacy-first approach, evidence-backed insights, and a focused productivity experience.',
     html_url: 'https://github.com/acharyaoasis66-create/what-did-i-miss',
     homepage: null,
     language: 'TypeScript',
@@ -156,7 +154,7 @@ export const GitHubSection: React.FC = () => {
     try {
       const [userRes, reposRes, eventsRes] = await Promise.all([
         fetch(base),
-        fetch(`${base}/repos?per_page=100&sort=updated`),
+        fetch(`${base}/repos?per_page=100&sort=pushed`),
         fetch(`${base}/events/public?per_page=8`),
       ]);
 
@@ -173,12 +171,14 @@ export const GitHubSection: React.FC = () => {
       const repoData = (await reposRes.json()) as GitHubRepo[];
       const eventData = eventsRes.ok ? ((await eventsRes.json()) as GitHubEvent[]) : [];
 
-      const ownRepos = Array.isArray(repoData)
-        ? repoData.filter((r) => !r.fork)
+      const allRepos = Array.isArray(repoData)
+        ? [...repoData].sort(
+            (a, b) => new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime()
+          )
         : FALLBACK_REPOS;
 
       setUser(userData);
-      setRepos(ownRepos);
+      setRepos(allRepos);
       setEvents(Array.isArray(eventData) ? eventData.slice(0, 5) : []);
       setUsingFallback(false);
 
@@ -186,7 +186,7 @@ export const GitHubSection: React.FC = () => {
         const payload: CachedGitHubData = {
           timestamp: Date.now(),
           user: userData,
-          repos: ownRepos,
+          repos: allRepos,
           events: Array.isArray(eventData) ? eventData.slice(0, 5) : [],
         };
         localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
@@ -226,16 +226,6 @@ export const GitHubSection: React.FC = () => {
     }
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
   }, [repos]);
-
-  const selectedRepos = useMemo(
-    () => repos.filter((r) => FEATURED_REPOS.has(r.name)),
-    [repos]
-  );
-
-  const otherRepos = useMemo(
-    () => repos.filter((r) => !FEATURED_REPOS.has(r.name)),
-    [repos]
-  );
 
   return (
     <section
@@ -325,76 +315,46 @@ export const GitHubSection: React.FC = () => {
           </div>
         ) : (
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
-            {/* Repository Directory */}
-            <div className="lg:col-span-8 space-y-6">
-              <div>
-                <h3 className="text-xs font-medium text-[var(--text-muted)] mb-4">
-                  Selected Repositories
+            {/* Repository Directory — all public repositories in unified monograph cards */}
+            <div className="lg:col-span-8">
+              <div className="flex items-baseline justify-between mb-4">
+                <h3 className="text-xs font-medium text-[var(--text-muted)]">
+                  Public Repositories
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {(selectedRepos.length > 0 ? selectedRepos : repos).map((repo) => (
-                    <a
-                      key={repo.id}
-                      href={repo.html_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex flex-col justify-between p-5 border border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm hover:border-[var(--text)] transition-colors"
-                    >
-                      <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="font-display text-base font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
-                            {repo.name}
-                          </span>
-                          <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text)] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </div>
-                        <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">
-                          {repo.description || 'Public repository by Oasis Acharya.'}
-                        </p>
-                      </div>
-
-                      <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
-                        <span>{repo.language || 'Code'}</span>
-                        <span className="font-mono tabular-nums">
-                          Updated {formatDate(repo.pushed_at)}
-                        </span>
-                      </div>
-                    </a>
-                  ))}
-                </div>
+                <span className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
+                  {repos.length} {repos.length === 1 ? 'repo' : 'repos'}
+                </span>
               </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {repos.map((repo) => (
+                  <a
+                    key={repo.id}
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col justify-between p-5 border border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm hover:border-[var(--text)] transition-colors"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="font-display text-base font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                          {repo.name}
+                        </span>
+                        <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text)] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </div>
+                      <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">
+                        {repo.description || 'Public repository by Oasis Acharya.'}
+                      </p>
+                    </div>
 
-              {otherRepos.length > 0 && (
-                <div>
-                  <h3 className="text-xs font-medium text-[var(--text-muted)] mb-3">
-                    Additional Public Repositories
-                  </h3>
-                  <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
-                    {otherRepos.map((repo) => (
-                      <a
-                        key={repo.id}
-                        href={repo.html_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-4 py-3.5 group hover:text-[var(--accent)] transition-colors"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] truncate">
-                            {repo.name}
-                          </p>
-                          {repo.description && (
-                            <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
-                              {repo.description}
-                            </p>
-                          )}
-                        </div>
-                        <div className="text-xs text-[var(--text-muted)] font-mono tabular-nums shrink-0">
-                          {repo.language || ''} {formatDate(repo.pushed_at)}
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
+                    <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                      <span>{repo.language || 'Code'}</span>
+                      <span className="font-mono tabular-nums">
+                        Updated {formatDate(repo.pushed_at)}
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
             </div>
 
             {/* Public Activity Stream */}
