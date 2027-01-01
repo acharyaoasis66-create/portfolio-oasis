@@ -1,23 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, ExternalLink, Github, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Image as ImageIcon, Play, X } from 'lucide-react';
 import { ProjectItem } from '../data/portfolio';
 import { ProjectArtwork } from './ProjectArtwork';
+import { ProjectMiniPreview } from './ProjectMiniPreviews';
 
 interface ProjectDetailModalProps {
   project: ProjectItem | null;
+  initialTab?: 'photo' | 'demo';
   onClose: () => void;
 }
 
 export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   project,
+  initialTab = 'photo',
   onClose,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
+  const [viewTab, setViewTab] = useState<'photo' | 'demo'>(initialTab);
 
   useEffect(() => {
     setImgFailed(false);
-  }, [project?.id]);
+    setViewTab(initialTab);
+  }, [project?.id, initialTab]);
 
   useEffect(() => {
     if (!project) return;
@@ -59,42 +64,76 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl"
           >
             {/* Header bar */}
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm">
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 sm:px-7 py-3.5 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm">
               <div className="text-xs text-[var(--text-muted)] truncate">
                 <span>{project.status}</span>
                 <span aria-hidden="true" className="mx-1.5">·</span>
                 <span className="font-mono tabular-nums">{project.year}</span>
-                <span aria-hidden="true" className="mx-1.5">·</span>
-                <span>{project.categories.join(' / ')}</span>
+                <span aria-hidden="true" className="mx-1.5 hidden sm:inline">·</span>
+                <span className="hidden sm:inline">{project.categories.join(' / ')}</span>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close project details"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-md text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer shrink-0"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-2.5 shrink-0">
+                <div className="inline-flex border border-[var(--border-strong)] bg-[var(--bg)]">
+                  <button
+                    type="button"
+                    onClick={() => setViewTab('photo')}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
+                      viewTab === 'photo'
+                        ? 'bg-[var(--text)] text-[var(--bg)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
+                    }`}
+                  >
+                    <ImageIcon className="w-3 h-3" />
+                    Preview
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewTab('demo')}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider cursor-pointer border-l border-[var(--border)] transition-colors ${
+                      viewTab === 'demo'
+                        ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--accent)]'
+                    }`}
+                  >
+                    <Play className="w-3 h-3" />
+                    Try Demo
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close project details"
+                  className="inline-flex items-center justify-center w-9 h-9 text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
-            {/* Visual preview */}
-            <div className="aspect-[16/9] w-full bg-[var(--surface-subtle)] border-b border-[var(--border)] overflow-hidden">
-              {project.image && !imgFailed ? (
-                <img
-                  src={project.image}
-                  alt={project.imageAlt || project.title}
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgFailed(true)}
-                  className="w-full h-full object-cover"
-                />
-              ) : project.artworkKey ? (
-                <ProjectArtwork artworkKey={project.artworkKey} />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-[var(--text-muted)] font-display text-xl">
-                  {project.title}
-                </div>
-              )}
-            </div>
+            {/* Visual preview / interactive mini-app demo */}
+            {viewTab === 'demo' ? (
+              <div className="w-full flex flex-col">
+                <ProjectMiniPreview projectId={project.id} />
+              </div>
+            ) : (
+              <div className="aspect-[16/9] w-full bg-[var(--surface-subtle)] border-b border-[var(--border)] overflow-hidden">
+                {project.image && !imgFailed ? (
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt || project.title}
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgFailed(true)}
+                    className="w-full h-full object-cover"
+                  />
+                ) : project.artworkKey ? (
+                  <ProjectArtwork artworkKey={project.artworkKey} />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-[var(--text-muted)] font-display text-xl">
+                    {project.title}
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Body content */}
             <div className="p-6 sm:p-8 space-y-7">

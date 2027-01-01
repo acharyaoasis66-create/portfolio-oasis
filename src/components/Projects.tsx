@@ -6,6 +6,7 @@ import {
   Film,
   Github,
   LayoutGrid,
+  Play,
 } from 'lucide-react';
 import {
   PROJECTS,
@@ -78,7 +79,7 @@ const SpreadVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
  */
 const CinemaReelTrack: React.FC<{
   items: ProjectItem[];
-  onSelect: (project: ProjectItem) => void;
+  onSelect: (project: ProjectItem, tab?: 'photo' | 'demo') => void;
 }> = ({ items, onSelect }) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -178,7 +179,7 @@ const CinemaReelTrack: React.FC<{
                           href={liveLink.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--text)] text-[var(--bg)] text-xs font-mono uppercase tracking-[0.08em] font-semibold hover:bg-[var(--accent)] hover:text-[#faf8f4] transition-colors whitespace-nowrap"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--text)] text-[var(--bg)] text-xs font-mono uppercase tracking-[0.08em] font-semibold hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors whitespace-nowrap"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           Visit Live
@@ -197,7 +198,15 @@ const CinemaReelTrack: React.FC<{
                       )}
                       <button
                         type="button"
-                        onClick={() => onSelect(project)}
+                        onClick={() => onSelect(project, 'demo')}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-[var(--accent)]/60 text-[var(--accent)] text-xs font-mono uppercase tracking-[0.08em] font-medium hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        <Play className="w-3 h-3" />
+                        Try Demo
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onSelect(project, 'photo')}
                         className="ml-auto inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.06em] font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] cursor-pointer transition-colors"
                       >
                         Details
@@ -233,7 +242,7 @@ const CinemaReelTrack: React.FC<{
 
 const ProjectGridCard: React.FC<{
   project: ProjectItem;
-  onSelect: (project: ProjectItem) => void;
+  onSelect: (project: ProjectItem, tab?: 'photo' | 'demo') => void;
 }> = ({ project, onSelect }) => {
   const liveLink = project.links.find((l) => l.kind === 'live');
   const githubLink = project.links.find((l) => l.kind === 'github');
@@ -283,13 +292,23 @@ const ProjectGridCard: React.FC<{
             {project.tech.slice(0, 4).join(' · ')}
           </p>
           <div className="mt-5 pt-4 border-t border-[var(--border)] flex items-center justify-between gap-3 text-xs">
-            <button
-              type="button"
-              onClick={() => onSelect(project)}
-              className="font-semibold text-[var(--text)] hover:text-[var(--accent)] cursor-pointer"
-            >
-              Case study
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onSelect(project, 'demo')}
+                className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider font-medium text-[var(--accent)] hover:underline cursor-pointer"
+              >
+                <Play className="w-3 h-3" />
+                Demo
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelect(project, 'photo')}
+                className="font-semibold text-[var(--text)] hover:text-[var(--accent)] cursor-pointer"
+              >
+                Case study
+              </button>
+            </div>
             <div className="flex items-center gap-4">
               {githubLink && (
                 <a
@@ -325,6 +344,12 @@ export const Projects: React.FC = () => {
   const [viewMode, setViewMode] = useState<'reel' | 'grid'>('reel');
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [modalTab, setModalTab] = useState<'photo' | 'demo'>('photo');
+
+  const openProject = (project: ProjectItem, tab: 'photo' | 'demo' = 'photo') => {
+    setModalTab(tab);
+    setSelectedProject(project);
+  };
 
   const reelItems = useMemo(
     () => PROJECTS.filter((p) => p.tier !== 'academic'),
@@ -421,14 +446,14 @@ export const Projects: React.FC = () => {
       {/* Desktop Cinema Reel Mode */}
       {viewMode === 'reel' ? (
         <>
-          <CinemaReelTrack items={reelItems} onSelect={setSelectedProject} />
+          <CinemaReelTrack items={reelItems} onSelect={openProject} />
           {/* Mobile / tablet clean stacked reel */}
           <div className="lg:hidden mx-auto max-w-6xl px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
             {filtered.map((project) => (
               <ProjectGridCard
                 key={project.id}
                 project={project}
-                onSelect={setSelectedProject}
+                onSelect={openProject}
               />
             ))}
           </div>
@@ -439,7 +464,7 @@ export const Projects: React.FC = () => {
             <ProjectGridCard
               key={project.id}
               project={project}
-              onSelect={setSelectedProject}
+              onSelect={openProject}
             />
           ))}
         </div>
@@ -458,25 +483,31 @@ export const Projects: React.FC = () => {
 
         <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
           {academic.map((project) => (
-            <button
+            <div
               key={project.id}
-              type="button"
-              onClick={() => setSelectedProject(project)}
-              data-cursor="view"
-              data-cursor-label="CASE STUDY"
-              className="w-full text-left py-5 px-3 -mx-3 flex flex-col sm:flex-row sm:items-center gap-5 group hover:bg-[var(--surface-glass)] transition-colors cursor-pointer"
+              className="w-full text-left py-5 px-3 -mx-3 flex flex-col sm:flex-row sm:items-center gap-5 group hover:bg-[var(--surface-glass)] transition-colors"
             >
               {project.image && (
-                <div className="relative w-full sm:w-44 aspect-[16/10] shrink-0 overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)]">
+                <button
+                  type="button"
+                  onClick={() => openProject(project, 'photo')}
+                  data-cursor="view"
+                  data-cursor-label="CASE STUDY"
+                  className="relative w-full sm:w-44 aspect-[16/10] shrink-0 overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)] cursor-pointer"
+                >
                   <img
                     src={project.image}
                     alt={project.imageAlt || project.title}
                     loading="lazy"
                     className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
                   />
-                </div>
+                </button>
               )}
-              <div className="flex-1 min-w-0 max-w-2xl">
+              <button
+                type="button"
+                onClick={() => openProject(project, 'photo')}
+                className="flex-1 min-w-0 max-w-2xl text-left cursor-pointer"
+              >
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="font-display text-lg font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                     {project.title}
@@ -488,15 +519,33 @@ export const Projects: React.FC = () => {
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">
                   {project.summary}
                 </p>
+              </button>
+              <div className="flex items-center gap-3 sm:ml-auto shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openProject(project, 'demo')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[var(--accent)]/60 text-[var(--accent)] font-mono text-[10px] uppercase tracking-wider hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
+                >
+                  <Play className="w-3 h-3" />
+                  Try Demo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openProject(project, 'photo')}
+                  aria-label={`Open ${project.title} details`}
+                  className="text-[var(--text-muted)] hover:text-[var(--accent)] cursor-pointer transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5"
+                >
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
               </div>
-              <ArrowUpRight className="hidden sm:block w-4 h-4 ml-auto text-[var(--text-muted)] group-hover:text-[var(--accent)] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+            </div>
           ))}
         </div>
       </div>
 
       <ProjectDetailModal
         project={selectedProject}
+        initialTab={modalTab}
         onClose={() => setSelectedProject(null)}
       />
     </section>
