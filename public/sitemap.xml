@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://ais-pre-nj26rqfjhvlbn52dq5gdik-92417072486.asia-southeast1.run.app/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ais-pre-nj26rqfjhvlbn52dq5gdik-92417072486.asia-southeast1.run.app/assets/oasis-portrait.jpg</image:loc>
+      <image:title>Oasis Acharya</image:title>
+      <image:caption>Portrait of Oasis Acharya — Software Developer and Product Builder</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-nj26rqfjhvlbn52dq5gdik-92417072486.asia-southeast1.run.app/assets/og-oasis-acharya.jpg</image:loc>
+      <image:title>Oasis Acharya — Personal Portfolio Card</image:title>
+      <image:caption>Official personal profile card of Oasis Acharya, CSE student at BMSIT and builder of Campusly</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ais-pre-nj26rqfjhvlbn52dq5gdik-92417072486.asia-southeast1.run.app/Oasis_Acharya_Resume.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

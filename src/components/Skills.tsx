@@ -18,7 +18,11 @@ export const Skills: React.FC = () => {
               05 / Technical Stack
             </p>
             <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] font-bold tracking-[-0.03em] leading-[1.08] text-[var(--text)]">
-              Interactive Capability Map
+              Interactive{' '}
+              <span className="font-[family-name:var(--font-serif)] italic font-normal text-[1.12em] text-[var(--accent)]">
+                Capability
+              </span>{' '}
+              Map
             </h2>
           </div>
 
@@ -73,8 +77,10 @@ export const Skills: React.FC = () => {
             })}
           </div>
 
-          {/* Right: Spotlight spatial stage */}
-          <div className="lg:col-span-7 min-h-[340px] rounded-[1.75rem] border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-md p-7 sm:p-10 flex flex-col justify-between">
+          {/* Right: Spotlight spatial monograph stage */}
+          <div className="relative lg:col-span-7 min-h-[340px] border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-md p-7 sm:p-10 flex flex-col justify-between">
+            <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 w-3 h-3 border-t-2 border-r-2 border-[var(--accent)]" />
+            <span aria-hidden="true" className="absolute -bottom-1.5 -left-1.5 w-3 h-3 border-b-2 border-l-2 border-[var(--accent)]" />
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeGroup.category}
@@ -99,7 +105,7 @@ export const Skills: React.FC = () => {
                   {activeGroup.description}
                 </p>
 
-                <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {activeGroup.items.map((item, i) => (
                     <motion.div
                       key={item.name}
@@ -110,7 +116,7 @@ export const Skills: React.FC = () => {
                         delay: i * 0.04,
                         ease: [0.16, 1, 0.3, 1],
                       }}
-                      className="flex items-center justify-between gap-3 py-3.5 px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)]/45"
+                      className="flex items-center justify-between gap-3 py-3.5 px-4 border border-[var(--border)] bg-[var(--bg)]/50 hover:border-[var(--border-strong)] transition-colors"
                     >
                       <span className="font-display text-base font-medium text-[var(--text)]">
                         {item.name}
@@ -130,8 +136,8 @@ export const Skills: React.FC = () => {
               </motion.div>
             </AnimatePresence>
 
-            <p className="mt-8 pt-5 border-t border-[var(--border)] text-xs font-mono text-[var(--text-muted)]">
-              STAGE KEY: CORE (FREQUENTLY SHIPPED) · WORKING (PROJECT EXPERIENCE) · EXPLORING (ACTIVELY LEARNING)
+            <p className="mt-8 pt-5 border-t border-[var(--border)] text-[10px] font-mono uppercase tracking-[0.08em] text-[var(--text-muted)]">
+              CORE (FREQUENTLY SHIPPED) · WORKING (PROJECT EXPERIENCE) · EXPLORING (ACTIVELY LEARNING)
             </p>
           </div>
         </div>

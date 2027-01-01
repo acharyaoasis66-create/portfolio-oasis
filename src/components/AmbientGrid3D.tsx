@@ -237,13 +237,10 @@ export const AmbientGrid3D: React.FC<AmbientGrid3DProps> = ({ theme }) => {
       const sampled = curve.getPoints(ribbonSegments);
       const rGeo = new THREE.BufferGeometry().setFromPoints(sampled);
       const rMat = new THREE.LineBasicMaterial({
-        color: k === 0 ? 0x3b82f6 : k === 1 ? 0x93c5fd : 0x60a5fa,
+        color: k === 0 ? 0x54c7a4 : k === 1 ? 0xc8d2cd : 0x6e7d76,
         transparent: true,
-        opacity: themeRef.current === 'dark' ? (k === 1 ? 0.36 : 0.52) : 0.28,
-        blending:
-          themeRef.current === 'dark'
-            ? THREE.AdditiveBlending
-            : THREE.NormalBlending,
+        opacity: themeRef.current === 'dark' ? (k === 0 ? 0.56 : 0.24) : (k === 0 ? 0.44 : 0.2),
+        blending: THREE.NormalBlending,
       });
       const line = new THREE.Line(rGeo, rMat);
       ribbonGeos.push(rGeo);
@@ -252,11 +249,12 @@ export const AmbientGrid3D: React.FC<AmbientGrid3DProps> = ({ theme }) => {
     }
     scene.add(ribbonGroup);
 
-    const cDark1 = new THREE.Color(0x2563eb);
-    const cDark2 = new THREE.Color(0x60a5fa);
-    const cDark3 = new THREE.Color(0xe0f2fe);
-    const cLight1 = new THREE.Color(0x1d4ed8);
-    const cLight2 = new THREE.Color(0x475569);
+    const cDark1 = new THREE.Color(0x8c9b95); // mineral mist slate
+    const cDark2 = new THREE.Color(0xedf0ec); // archival chalk highlight
+    const cDark3 = new THREE.Color(0x54c7a4); // mineral verdigris sparks
+    const cLight1 = new THREE.Color(0x22302b); // sumi-pine ink
+    const cLight2 = new THREE.Color(0x64756e); // mineral slate
+    const cLight3 = new THREE.Color(0x0d6e55); // deep botanical jade
     const tmpCol = new THREE.Color();
 
     const applyColors = (isDark: boolean) => {
@@ -264,10 +262,12 @@ export const AmbientGrid3D: React.FC<AmbientGrid3DProps> = ({ theme }) => {
       for (let i = 0; i < count; i++) {
         const s = seeds[i];
         if (isDark) {
-          if (i % 11 === 0) tmpCol.copy(cDark2).lerp(cDark3, 0.72);
-          else tmpCol.copy(cDark1).lerp(cDark2, s);
+          if (i % 19 === 0) tmpCol.copy(cDark3);
+          else if (i % 7 === 0) tmpCol.copy(cDark2);
+          else tmpCol.copy(cDark1).lerp(cDark2, s * 0.55);
         } else {
-          tmpCol.copy(cLight1).lerp(cLight2, s * 0.65);
+          if (i % 19 === 0) tmpCol.copy(cLight3);
+          else tmpCol.copy(cLight1).lerp(cLight2, s * 0.6);
         }
         colAttr.setXYZ(i, tmpCol.r, tmpCol.g, tmpCol.b);
       }
@@ -349,14 +349,25 @@ export const AmbientGrid3D: React.FC<AmbientGrid3DProps> = ({ theme }) => {
 
       if (lastTheme !== themeRef.current) {
         lastTheme = themeRef.current;
-        material.blending = isDark
-          ? THREE.AdditiveBlending
-          : THREE.NormalBlending;
+        material.blending = THREE.NormalBlending;
         material.needsUpdate = true;
         applyColors(isDark);
         ribbonMats.forEach((m, k) => {
-          m.blending = isDark ? THREE.AdditiveBlending : THREE.NormalBlending;
-          m.opacity = isDark ? (k === 1 ? 0.36 : 0.52) : 0.28;
+          m.color.setHex(
+            k === 0
+              ? isDark
+                ? 0x54c7a4
+                : 0x0d6e55
+              : k === 1
+              ? isDark
+                ? 0xc8d2cd
+                : 0x485650
+              : isDark
+              ? 0x6e7d76
+              : 0x82918a
+          );
+          m.blending = THREE.NormalBlending;
+          m.opacity = isDark ? (k === 0 ? 0.56 : 0.24) : (k === 0 ? 0.44 : 0.2);
           m.needsUpdate = true;
         });
       }

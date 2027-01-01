@@ -3,40 +3,41 @@
 
 @theme {
   --font-display: "Outfit", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --bg: #f8f9fb;
-  --surface: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.82);
-  --surface-subtle: #f1f3f5;
-  --text: #0d0e11;
-  --text-secondary: #4e535d;
-  --text-muted: #707582;
-  --border: rgba(13, 14, 17, 0.09);
-  --border-strong: rgba(13, 14, 17, 0.17);
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(37, 99, 235, 0.08);
+  --bg: #f2f4f0;
+  --surface: #fafbf9;
+  --surface-glass: rgba(244, 246, 242, 0.86);
+  --surface-subtle: #e6eae4;
+  --text: #101715;
+  --text-secondary: #43514b;
+  --text-muted: #63736c;
+  --border: rgba(16, 23, 21, 0.12);
+  --border-strong: rgba(16, 23, 21, 0.24);
+  --accent: #0d6e55;
+  --accent-hover: #09523f;
+  --accent-ink: #fafbf9;
+  --accent-soft: rgba(13, 110, 85, 0.09);
 }
 
 .dark {
-  --bg: #09090b;
-  --surface: #111114;
-  --surface-glass: rgba(15, 15, 19, 0.78);
-  --surface-subtle: #18181c;
-  --text: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(59, 130, 246, 0.12);
+  --bg: #0a0f0e;
+  --surface: #111816;
+  --surface-glass: rgba(15, 22, 20, 0.84);
+  --surface-subtle: #19221f;
+  --text: #edf0ec;
+  --text-secondary: #a1aea8;
+  --text-muted: #72807a;
+  --border: rgba(237, 240, 236, 0.11);
+  --border-strong: rgba(237, 240, 236, 0.22);
+  --accent: #54c7a4;
+  --accent-hover: #78dec0;
+  --accent-ink: #08110e;
+  --accent-soft: rgba(84, 199, 164, 0.12);
 }
 
 @layer base {
@@ -68,13 +69,21 @@
 
   ::selection {
     background-color: var(--accent);
-    color: #ffffff;
+    color: var(--accent-ink);
+  }
+}
+
+/* Hide native cursor only when MorphCursor is active on desktop fine-pointer devices */
+@media (pointer: fine) {
+  html.has-morph-cursor,
+  html.has-morph-cursor * {
+    cursor: none !important;
   }
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -83,7 +92,18 @@
 
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
-  border-radius: 9999px;
+}
+
+/* Subtle archival film grain overlay — purely CSS, zero bloat */
+.film-grain {
+  background-image: radial-gradient(rgba(128, 125, 118, 0.11) 0.65px, transparent 0.65px);
+  background-size: 4px 4px;
+}
+
+/* Architectural outline-to-solid editorial wordmark */
+.text-stroke-editorial {
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {

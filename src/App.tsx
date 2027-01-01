@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring } from 'motion/react';
 import { AmbientGrid3D } from './components/AmbientGrid3D';
+import { MorphCursor } from './components/MorphCursor';
 import { ChapterRail } from './components/ChapterRail';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -54,21 +55,30 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)] transition-colors duration-200">
-        {/* Global GLSL Shader Particle Cinema + Scroll-Drawn Orbital Silk Ribbons */}
+      <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)] transition-colors duration-300">
+        {/* Bespoke desktop morphing cursor */}
+        <MorphCursor />
+
+        {/* Full-page mineral mist 3D dust + verdigris scroll-drawn silk splines */}
         <AmbientGrid3D theme={theme} />
 
-        {/* Subtle radial edge vignette so text stays razor-sharp */}
+        {/* Subtle archival vignette */}
         <div
           aria-hidden="true"
           className={`pointer-events-none fixed inset-0 z-[1] transition-opacity duration-300 ${
             theme === 'dark'
-              ? 'bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(9,9,11,0.34)_72%,rgba(9,9,11,0.72)_100%)]'
-              : 'bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(248,249,251,0.35)_75%,rgba(248,249,251,0.72)_100%)]'
+              ? 'bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(10,15,14,0.34)_72%,rgba(10,15,14,0.74)_100%)]'
+              : 'bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(242,244,240,0.32)_74%,rgba(242,244,240,0.72)_100%)]'
           }`}
         />
 
-        {/* Whisper-thin scroll progress hairline */}
+        {/* Whisper-subtle film grain texture */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[2] film-grain opacity-40"
+        />
+
+        {/* Razor-thin scroll progress rule */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX }}

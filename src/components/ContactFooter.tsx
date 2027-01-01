@@ -32,69 +32,75 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenResume }) =>
     <>
       <section id="contact" className="py-24 sm:py-36">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="font-mono text-xs tracking-widest uppercase text-[var(--accent)]">
+          <p className="font-mono text-xs tracking-[0.12em] uppercase text-[var(--accent)]">
             07 / Connect
           </p>
           <h2 className="mt-4 font-display text-[clamp(2.4rem,5.4vw,4.6rem)] font-bold tracking-[-0.035em] leading-[1.03] text-[var(--text)] max-w-4xl">
-            Let&apos;s build something people remember.
+            Let&apos;s build something people{' '}
+            <span className="font-[family-name:var(--font-serif)] italic font-normal text-[1.12em] text-[var(--accent)]">
+              remember.
+            </span>
           </h2>
           <p className="mt-5 text-base sm:text-lg leading-[1.7] text-[var(--text-secondary)] max-w-[56ch]">
             Always glad to connect with developers, founders, recruiters, and
             anyone working on ambitious software.
           </p>
 
-          {/* Monumental interactive email bar */}
+          {/* Monumental interactive email rule */}
           <div className="mt-12 py-8 border-y border-[var(--border-strong)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <a
-              href={`mailto:${PORTFOLIO_CONFIG.email}`}
-              className="group inline-flex items-center gap-3 font-display text-[clamp(1.25rem,3.4vw,2.6rem)] font-semibold tracking-[-0.025em] text-[var(--text)] hover:text-[var(--accent)] transition-colors break-all"
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              data-cursor={copied ? 'copied' : 'copy'}
+              className="group inline-flex items-center gap-3 text-left font-display text-[clamp(1.25rem,3.4vw,2.6rem)] font-semibold tracking-[-0.025em] text-[var(--text)] hover:text-[var(--accent)] transition-colors break-all cursor-pointer"
             >
               <Mail className="w-6 h-6 sm:w-8 sm:h-8 text-[var(--accent)] shrink-0" />
               <span>{PORTFOLIO_CONFIG.email}</span>
-            </a>
+            </button>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--text)] text-[var(--bg)] text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
+                data-cursor={copied ? 'copied' : 'copy'}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--text)] text-[var(--bg)] text-xs font-mono uppercase tracking-[0.08em] font-semibold hover:bg-[var(--accent)] hover:text-[#faf8f4] transition-colors cursor-pointer whitespace-nowrap"
               >
                 {copied ? (
                   <>
-                    <Check className="w-4 h-4" />
-                    Copied Email
+                    <Check className="w-3.5 h-3.5" />
+                    Copied
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4" />
+                    <Copy className="w-3.5 h-3.5" />
                     Copy Email
                   </>
                 )}
               </button>
               <a
                 href={`mailto:${PORTFOLIO_CONFIG.email}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-sm text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-subtle)] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-2.5 border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-sm text-xs font-mono uppercase tracking-[0.08em] font-medium text-[var(--text)] hover:border-[var(--text)] transition-colors whitespace-nowrap"
               >
-                Send Email
-                <ArrowUpRight className="w-4 h-4" />
+                Send Mail
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
 
-          {/* Resume & Social Channels */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Sharp architectural contact ledger */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 border border-[var(--border)] divide-y md:divide-y-0 md:divide-x divide-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm">
             <a
               href={PORTFOLIO_CONFIG.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm hover:border-[var(--border-strong)] transition-all hover:-translate-y-0.5 flex flex-col gap-8"
+              className="group p-7 hover:bg-[var(--surface-subtle)]/60 transition-colors flex flex-col gap-9"
             >
               <div className="flex items-center justify-between">
                 <Linkedin className="w-5 h-5 text-[var(--accent)]" />
-                <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text)] transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors" />
               </div>
               <div>
-                <p className="font-display text-lg font-semibold text-[var(--text)]">
+                <p className="font-display text-xl font-semibold text-[var(--text)]">
                   LinkedIn
                 </p>
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -107,14 +113,14 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenResume }) =>
               href={PORTFOLIO_CONFIG.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm hover:border-[var(--border-strong)] transition-all hover:-translate-y-0.5 flex flex-col gap-8"
+              className="group p-7 hover:bg-[var(--surface-subtle)]/60 transition-colors flex flex-col gap-9"
             >
               <div className="flex items-center justify-between">
                 <Github className="w-5 h-5 text-[var(--text)]" />
-                <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text)] transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors" />
               </div>
               <div>
-                <p className="font-display text-lg font-semibold text-[var(--text)]">
+                <p className="font-display text-xl font-semibold text-[var(--text)]">
                   GitHub
                 </p>
                 <p className="mt-1 text-sm font-mono text-[var(--text-secondary)] truncate">
@@ -123,13 +129,14 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenResume }) =>
               </div>
             </a>
 
-            <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm flex flex-col gap-8">
+            <div className="p-7 flex flex-col gap-9">
               <div className="flex items-center justify-between">
                 <FileText className="w-5 h-5 text-[var(--accent)]" />
                 <a
                   href={PORTFOLIO_CONFIG.resumeUrl}
                   download="Oasis_Acharya_Resume.pdf"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors"
+                  data-cursor="resume"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   PDF
@@ -137,7 +144,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenResume }) =>
               </div>
               <div className="flex items-end justify-between gap-3">
                 <div>
-                  <p className="font-display text-lg font-semibold text-[var(--text)]">
+                  <p className="font-display text-xl font-semibold text-[var(--text)]">
                     Resume
                   </p>
                   <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -147,7 +154,8 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenResume }) =>
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="text-xs font-semibold text-[var(--accent)] hover:underline cursor-pointer shrink-0"
+                  data-cursor="resume"
+                  className="font-mono text-xs uppercase tracking-wider font-semibold text-[var(--accent)] hover:underline cursor-pointer shrink-0"
                 >
                   Preview
                 </button>
@@ -158,14 +166,15 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenResume }) =>
       </section>
 
       <footer className="border-t border-[var(--border)] py-8">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.06em] text-[var(--text-muted)]">
           <p>
-            &copy; {new Date().getFullYear()} {PORTFOLIO_CONFIG.name}. Built with React, TypeScript &amp; Three.js.
+            &copy; {new Date().getFullYear()} {PORTFOLIO_CONFIG.name} — Engineered with React, TypeScript &amp; Three.js
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <a
               href={`mailto:${PORTFOLIO_CONFIG.email}`}
-              className="hover:text-[var(--text)] transition-colors font-mono"
+              data-cursor="copy"
+              className="hover:text-[var(--text)] transition-colors normal-case tracking-normal"
             >
               {PORTFOLIO_CONFIG.email}
             </a>
@@ -185,8 +194,8 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenResume }) =>
             >
               LinkedIn
             </a>
-            <a href="#home" className="hover:text-[var(--text)] transition-colors">
-              Back to top
+            <a href="#home" className="hover:text-[var(--accent)] transition-colors">
+              Top ↑
             </a>
           </div>
         </div>

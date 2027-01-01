@@ -40,18 +40,16 @@ const SpreadVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
   const host = getHost(liveUrl);
 
   return (
-    <div className="flex flex-col w-full rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-subtle)] shadow-2xl">
+    <div className="flex flex-col w-full border border-[var(--border-strong)] bg-[var(--surface-subtle)]">
       {host && (
-        <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)]/90">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--border-strong)]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--border-strong)]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--border-strong)]" />
-          </div>
+        <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--border)] bg-[var(--surface)]/95">
+          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--accent)]">
+            LIVE
+          </span>
           <span className="font-mono text-[11px] text-[var(--text-muted)] truncate mx-3">
             {host}
           </span>
-          <span className="w-10" aria-hidden="true" />
+          <span className="w-8" aria-hidden="true" />
         </div>
       )}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0c0d10]">
@@ -116,12 +114,17 @@ const CinemaReelTrack: React.FC<{
                 style={{ width: `${100 / items.length}%` }}
                 className="px-14 xl:px-24 shrink-0"
               >
-                <article className="group mx-auto max-w-6xl grid grid-cols-12 gap-8 xl:gap-12 items-center rounded-[2rem] border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-md p-7 xl:p-10 shadow-2xl">
+                <article className="relative group mx-auto max-w-6xl grid grid-cols-12 gap-8 xl:gap-12 items-center border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-md p-7 xl:p-10 shadow-2xl">
+                  {/* Corner registration marks */}
+                  <span aria-hidden="true" className="absolute -top-1.5 -left-1.5 w-3 h-3 border-t-2 border-l-2 border-[var(--accent)]" />
+                  <span aria-hidden="true" className="absolute -bottom-1.5 -right-1.5 w-3 h-3 border-b-2 border-r-2 border-[var(--accent)]" />
                   {/* Visual viewport */}
                   <button
                     type="button"
                     onClick={() => onSelect(project)}
-                    className="col-span-7 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-2xl"
+                    data-cursor="view"
+                    data-cursor-label="CASE STUDY"
+                    className="col-span-7 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                     aria-label={`Inspect ${project.title} case study`}
                   >
                     <SpreadVisual project={project} />
@@ -175,7 +178,7 @@ const CinemaReelTrack: React.FC<{
                           href={liveLink.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--text)] text-[var(--bg)] text-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--text)] text-[var(--bg)] text-xs font-mono uppercase tracking-[0.08em] font-semibold hover:bg-[var(--accent)] hover:text-[#faf8f4] transition-colors whitespace-nowrap"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           Visit Live
@@ -186,7 +189,7 @@ const CinemaReelTrack: React.FC<{
                           href={githubLink.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[var(--border-strong)] text-[var(--text)] text-sm font-medium hover:bg-[var(--surface-subtle)] transition-colors whitespace-nowrap"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--border-strong)] text-[var(--text)] text-xs font-mono uppercase tracking-[0.08em] font-medium hover:border-[var(--text)] transition-colors whitespace-nowrap"
                         >
                           <Github className="w-3.5 h-3.5" />
                           Code
@@ -195,10 +198,10 @@ const CinemaReelTrack: React.FC<{
                       <button
                         type="button"
                         onClick={() => onSelect(project)}
-                        className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text)] cursor-pointer transition-colors"
+                        className="ml-auto inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.06em] font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] cursor-pointer transition-colors"
                       >
-                        Case Study
-                        <ArrowUpRight className="w-4 h-4" />
+                        Details
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -237,10 +240,12 @@ const ProjectGridCard: React.FC<{
 
   return (
     <TiltCard maxTilt={3} className="h-full">
-      <article className="group h-full flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm overflow-hidden transition-colors duration-200 hover:border-[var(--border-strong)] shadow-sm">
+      <article className="group h-full flex flex-col border border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm overflow-hidden transition-colors duration-200 hover:border-[var(--text)] shadow-sm">
         <button
           type="button"
           onClick={() => onSelect(project)}
+          data-cursor="view"
+          data-cursor-label="CASE STUDY"
           className="text-left cursor-pointer"
           aria-label={`View details for ${project.title}`}
         >
@@ -348,36 +353,40 @@ export const Projects: React.FC = () => {
               03 / Selected Work
             </p>
             <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] font-bold tracking-[-0.03em] leading-[1.06] text-[var(--text)]">
-              Product Cinema Reel
+              Product{' '}
+              <span className="font-[family-name:var(--font-serif)] italic font-normal text-[1.12em] text-[var(--accent)]">
+                Cinema
+              </span>{' '}
+              Reel
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Mode Switch: Reel vs Grid */}
-            <div className="hidden lg:inline-flex items-center p-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-sm">
+            <div className="hidden lg:inline-flex items-center border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-sm">
               <button
                 type="button"
                 onClick={() => setViewMode('reel')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors cursor-pointer ${
                   viewMode === 'reel'
                     ? 'bg-[var(--text)] text-[var(--bg)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
                 }`}
               >
                 <Film className="w-3.5 h-3.5" />
-                Cinema Reel
+                Reel
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors cursor-pointer border-l border-[var(--border)] ${
                   viewMode === 'grid'
                     ? 'bg-[var(--text)] text-[var(--bg)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
-                Grid Index
+                Index
               </button>
             </div>
           </div>

@@ -74,7 +74,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenResume}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-sm text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer whitespace-nowrap"
+            data-cursor="resume"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-sm font-mono text-[11px] uppercase tracking-[0.08em] font-medium text-[var(--text)] hover:border-[var(--text)] transition-colors cursor-pointer whitespace-nowrap"
           >
             <FileText className="w-3.5 h-3.5 text-[var(--accent)]" />
             Resume

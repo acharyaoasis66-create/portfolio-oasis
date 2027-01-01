@@ -338,7 +338,7 @@ export const GitHubSection: React.FC = () => {
                       href={repo.html_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex flex-col justify-between p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm hover:border-[var(--border-strong)] transition-colors"
+                      className="group flex flex-col justify-between p-5 border border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm hover:border-[var(--text)] transition-colors"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">

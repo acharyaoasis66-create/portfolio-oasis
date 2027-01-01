@@ -54,17 +54,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
     offset: ['start start', 'end start'],
   });
 
-  const nameLeftX = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  const nameRightX = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 72]);
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
-  const introOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0.15]);
+  const nameLeftX = useTransform(scrollYProgress, [0, 1], [0, -84]);
+  const nameRightX = useTransform(scrollYProgress, [0, 1], [0, 84]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 68]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.93]);
+  const introOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0.16]);
 
   const { scrollYProgress: stripProgress } = useScroll({
     target: stripRef,
     offset: ['start end', 'end start'],
   });
-  const stripX = useTransform(stripProgress, [0, 1], [40, -140]);
+  const stripX = useTransform(stripProgress, [0, 1], [36, -150]);
 
   const handleCopyEmail = async () => {
     try {
@@ -79,28 +79,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   return (
     <section ref={heroRef} id="home" className="relative pt-10 pb-16 sm:pt-14 sm:pb-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Top quiet editorial meta strip */}
+        {/* Top quiet editorial index bar */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[var(--border)] text-xs sm:text-[13px] text-[var(--text-secondary)]"
+          className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--border)] text-[11px] sm:text-xs font-mono tracking-[0.06em] uppercase text-[var(--text-secondary)]"
         >
-          <span className="font-mono tracking-wide text-[var(--accent)]">
-            B.TECH CSE · {PORTFOLIO_CONFIG.institutionShort.toUpperCase()} · FROM NEPAL
+          <span className="flex items-center gap-2.5">
+            <span className="inline-block w-2 h-2 bg-[var(--accent)]" aria-hidden="true" />
+            <span>B.Tech CSE · {PORTFOLIO_CONFIG.institutionShort} · From Nepal</span>
           </span>
-          <div className="flex flex-wrap items-center gap-5">
-            <a
-              href={`mailto:${PORTFOLIO_CONFIG.email}`}
-              className="hover:text-[var(--text)] transition-colors font-mono"
-            >
-              {PORTFOLIO_CONFIG.email}
-            </a>
+          <div className="flex flex-wrap items-center gap-5 normal-case tracking-normal">
             <button
               type="button"
               onClick={handleCopyEmail}
-              aria-label="Copy email address"
-              className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer transition-colors"
+              data-cursor={copied ? 'copied' : 'copy'}
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
               {copied ? (
                 <>
@@ -109,17 +104,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5" />
-                  Copy
+                  {PORTFOLIO_CONFIG.email}
+                  <Copy className="w-3 h-3 opacity-60" />
                 </>
               )}
             </button>
           </div>
         </motion.div>
 
-        {/* Monumental Layered Typography + Real Portrait Stage */}
-        <div className="relative mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-end">
-          {/* Left: Giant architectural split wordmark & manifesto */}
+        {/* Authored Editorial Split: Geometric Grotesk + Instrument Serif Italic + Framed Portrait */}
+        <div className="relative mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-end">
           <div className="lg:col-span-8 relative z-10">
             <div className="overflow-x-clip">
               <motion.h1
@@ -127,7 +121,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display font-bold uppercase tracking-[-0.045em] leading-[0.88] text-[clamp(3.4rem,9.8vw,8.6rem)] text-[var(--text)] will-change-transform"
+                className="font-display font-bold uppercase tracking-[-0.045em] leading-[0.86] text-[clamp(3.6rem,10.2vw,9rem)] text-[var(--text)] will-change-transform"
               >
                 Oasis
               </motion.h1>
@@ -136,9 +130,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 initial={{ opacity: 0, y: 28 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display font-bold uppercase tracking-[-0.045em] leading-[0.9] text-[clamp(3.4rem,9.8vw,8.6rem)] text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[#93c5fd] to-[var(--text)] will-change-transform sm:pl-[8%]"
+                className="flex items-baseline gap-4 sm:gap-6 sm:pl-[6%] will-change-transform"
               >
-                Acharya
+                <span className="font-[family-name:var(--font-serif)] italic font-normal tracking-[-0.02em] leading-[0.88] text-[clamp(4rem,11.2vw,9.8rem)] text-[var(--accent)]">
+                  Acharya
+                </span>
+                <span className="hidden sm:inline-block font-mono text-xs text-[var(--text-muted)] tracking-widest uppercase">
+                  — Vol. 26
+                </span>
               </motion.div>
             </div>
 
@@ -147,68 +146,74 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 sm:mt-10 max-w-xl"
+              className="mt-9 sm:mt-11 max-w-xl border-t border-[var(--border)] pt-6"
             >
-              <p className="font-display text-xl sm:text-2xl font-medium leading-[1.32] text-[var(--text)]">
-                {PORTFOLIO_CONFIG.headline}
+              <p className="font-display text-xl sm:text-2xl font-medium leading-[1.3] text-[var(--text)]">
+                I turn ideas into{' '}
+                <span className="font-[family-name:var(--font-serif)] italic text-[1.18em] font-normal">
+                  working things
+                </span>{' '}
+                people can use.
               </p>
               <p className="mt-3 text-[15px] sm:text-base leading-[1.7] text-[var(--text-secondary)]">
                 {PORTFOLIO_CONFIG.subheadline}
               </p>
 
-              {/* Action bar */}
+              {/* Crisp sharp architectural action bar */}
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--text)] text-[var(--bg)] text-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-[var(--text)] text-[var(--bg)] text-xs font-mono uppercase tracking-[0.08em] font-semibold hover:bg-[var(--accent)] hover:text-[#faf8f4] transition-colors whitespace-nowrap shrink-0"
                 >
                   Watch the Reel
-                  <ArrowDown className="w-4 h-4" />
+                  <ArrowDown className="w-3.5 h-3.5" />
                 </a>
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-sm text-[var(--text)] text-sm font-medium hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  data-cursor="resume"
+                  className="inline-flex items-center gap-2 px-5 py-3 border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-sm text-[var(--text)] text-xs font-mono uppercase tracking-[0.08em] font-medium hover:border-[var(--text)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <FileText className="w-4 h-4 text-[var(--accent)]" />
+                  <FileText className="w-3.5 h-3.5 text-[var(--accent)]" />
                   Resume
                 </button>
                 <a
                   href={PORTFOLIO_CONFIG.resumeUrl}
                   download="Oasis_Acharya_Resume.pdf"
+                  data-cursor="resume"
                   aria-label="Download resume PDF"
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-sm text-[var(--text)] hover:bg-[var(--surface-subtle)] transition-colors shrink-0"
+                  className="inline-flex items-center justify-center w-10 h-10 border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-sm text-[var(--text)] hover:border-[var(--text)] transition-colors shrink-0"
                 >
-                  <Download className="w-4 h-4" />
+                  <Download className="w-3.5 h-3.5" />
                 </a>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-6 text-sm text-[var(--text-secondary)]">
+              <div className="mt-6 flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-[0.06em] text-[var(--text-secondary)]">
                 <a
                   href={PORTFOLIO_CONFIG.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[var(--text)] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
                 >
-                  <Github className="w-4 h-4" />
+                  <Github className="w-3.5 h-3.5" />
                   GitHub
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                  <ArrowUpRight className="w-3 h-3 opacity-60" />
                 </a>
                 <a
                   href={PORTFOLIO_CONFIG.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[var(--text)] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
                 >
-                  <Linkedin className="w-4 h-4" />
+                  <Linkedin className="w-3.5 h-3.5" />
                   LinkedIn
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                  <ArrowUpRight className="w-3 h-3 opacity-60" />
                 </a>
               </div>
             </motion.div>
           </div>
 
-          {/* Right: Tall sculptural portrait floating in layered depth */}
+          {/* Right: Editorial Contact-Sheet Portrait with architectural corner ticks */}
           <motion.div
             style={{ y: portraitY, scale: portraitScale }}
             initial={{ opacity: 0, y: 26, scale: 0.96 }}
@@ -216,26 +221,28 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-4 flex justify-center lg:justify-end relative z-20 will-change-transform"
           >
-            <TiltCard maxTilt={6} className="w-full max-w-[340px]">
-              <div className="relative rounded-[1.75rem] overflow-hidden border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl aspect-[3/4]">
-                <img
-                  src={PORTFOLIO_CONFIG.defaultPortrait}
-                  alt="Oasis Acharya"
-                  className="w-full h-full object-cover object-center"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
-                  <div>
-                    <p className="font-display text-base font-semibold text-white leading-tight">
-                      Oasis Acharya
-                    </p>
-                    <p className="text-[11px] font-mono text-zinc-300 mt-0.5 tracking-wide">
-                      SOFTWARE · AI · PRODUCT
-                    </p>
-                  </div>
-                  <span className="font-mono text-[10px] text-blue-300">
-                    2026
-                  </span>
+            <TiltCard maxTilt={6} className="w-full max-w-[348px]">
+              <div
+                data-cursor="media"
+                data-cursor-label="OASIS"
+                className="relative p-2 border border-[var(--border-strong)] bg-[var(--surface-glass)] backdrop-blur-sm"
+              >
+                {/* Swiss registration corner ticks */}
+                <span aria-hidden="true" className="absolute -top-1.5 -left-1.5 w-3 h-3 border-t-2 border-l-2 border-[var(--accent)]" />
+                <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 w-3 h-3 border-t-2 border-r-2 border-[var(--accent)]" />
+                <span aria-hidden="true" className="absolute -bottom-1.5 -left-1.5 w-3 h-3 border-b-2 border-l-2 border-[var(--accent)]" />
+                <span aria-hidden="true" className="absolute -bottom-1.5 -right-1.5 w-3 h-3 border-b-2 border-r-2 border-[var(--accent)]" />
+
+                <div className="relative overflow-hidden aspect-[3/4] bg-[var(--surface)]">
+                  <img
+                    src={PORTFOLIO_CONFIG.defaultPortrait}
+                    alt="Oasis Acharya"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="pt-2.5 px-1 pb-0.5 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                  <span>FIG. 01 — PORTRAIT</span>
+                  <span className="text-[var(--text)]">BMSIT / 26</span>
                 </div>
               </div>
             </TiltCard>
@@ -243,27 +250,30 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         </div>
       </div>
 
-      {/* Kinetic Counter-Scrolling Live Product Filmstrip */}
+      {/* Kinetic Counter-Scrolling Live Product Contact Sheet */}
       <div
         ref={stripRef}
-        className="mt-20 sm:mt-24 overflow-hidden border-y border-[var(--border)] py-6"
+        data-cursor="reel"
+        className="mt-20 sm:mt-24 overflow-hidden border-y border-[var(--border)] py-7"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 mb-4 flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
-          <span>LIVE SHIPPED CAPTURES</span>
-          <span>SCROLL TO SCRUB &rarr;</span>
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 mb-5 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.1em] text-[var(--text-muted)]">
+          <span>Contact Sheet — Live Shipped Captures</span>
+          <span className="text-[var(--accent)]">Scroll to scrub &rarr;</span>
         </div>
 
         <motion.div
           style={{ x: stripX }}
-          className="flex gap-5 px-5 sm:px-8 w-max will-change-transform"
+          className="flex gap-6 px-5 sm:px-8 w-max will-change-transform"
         >
-          {FILMSTRIP_ROW_A.map((item) => (
+          {FILMSTRIP_ROW_A.map((item, idx) => (
             <a
               key={item.title}
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group w-[290px] sm:w-[380px] shrink-0 rounded-2xl border border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm overflow-hidden hover:border-[var(--border-strong)] transition-all duration-300"
+              data-cursor="view"
+              data-cursor-label="OPEN ↗"
+              className="group w-[300px] sm:w-[390px] shrink-0 border border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-sm overflow-hidden hover:border-[var(--text)] transition-colors duration-200"
             >
               <div className="aspect-[16/10] overflow-hidden bg-[var(--surface-subtle)]">
                 <img
@@ -272,16 +282,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="px-4 py-3 flex items-center justify-between gap-3">
-                <div className="min-w-0">
+              <div className="px-4 py-3 border-t border-[var(--border)] flex items-center justify-between gap-3">
+                <div className="min-w-0 flex items-baseline gap-2.5">
+                  <span className="font-mono text-[10px] text-[var(--accent)]">
+                    0{idx + 1}
+                  </span>
                   <p className="font-display text-sm font-semibold text-[var(--text)] truncate">
                     {item.title}
                   </p>
-                  <p className="font-mono text-[11px] text-[var(--text-muted)] truncate">
-                    {item.host}
-                  </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors shrink-0" />
+                <span className="font-mono text-[10px] text-[var(--text-muted)] truncate">
+                  {item.host}
+                </span>
               </div>
             </a>
           ))}
