@@ -179,9 +179,9 @@ export const PROJECTS: ProjectItem[] = [
     tier: 'featured',
     year: '2026',
     recognition: 'Shortlisted for the PALS Hackathon interview stage',
-    image: '/src/assets/images/preview_what_did_i_miss_1798732586913.jpg',
+    image: '/src/assets/images/project_what_did_i_miss_1798830009309.jpg',
     imageAlt:
-      'Layered dark frosted glass visual representing raw chat noise distilled into structured summaries',
+      'Smartphone beside an open minimalist grid notebook, fountain pen, and glasses on dark slate',
     architectureNote:
       'No public hosted deployment — designed to run locally or on a Node-capable server so conversation exports and optional API keys remain strictly protected.',
     links: [
@@ -270,6 +270,9 @@ export const PROJECTS: ProjectItem[] = [
     status: 'In Development',
     tier: 'concept',
     year: '2026',
+    image: '/src/assets/images/project_syntax_1798830009548.jpg',
+    imageAlt:
+      'Pine-emerald casino felt table with dark ceramic poker chips, playing cards, and walnut roulette wheel',
     artworkKey: 'syntax',
     links: [
       {
@@ -297,6 +300,9 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Concept',
     tier: 'concept',
     year: 'Concept',
+    image: '/src/assets/images/project_skillghar_1798830010029.jpg',
+    imageAlt:
+      'Optical glass prism, molecular geometry model, and brass compass on a wooden study desk facing Himalayan peaks',
     artworkKey: 'skillghar',
     links: [],
   },
@@ -318,6 +324,9 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Concept',
     tier: 'concept',
     year: 'Concept',
+    image: '/src/assets/images/project_shikshya_neb_1798830010178.jpg',
+    imageAlt:
+      'Organized library desk with neatly stacked linen textbooks, study binders, tablet, and brushed steel lamp',
     artworkKey: 'shikshya',
     links: [],
   },
@@ -339,6 +348,9 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Academic Exploration',
     tier: 'academic',
     year: 'Academic',
+    image: '/src/assets/images/project_surgical_robotics_1798830010816.jpg',
+    imageAlt:
+      'Articulated brushed-steel surgical robotic arm in a modern operating suite with medical scan monitors',
     artworkKey: 'surgical',
     links: [],
   },
@@ -359,6 +371,9 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Academic Exploration',
     tier: 'academic',
     year: 'Academic',
+    image: '/src/assets/images/project_auto_switchboard_1798830011508.jpg',
+    imageAlt:
+      'Custom matte-black automatic switchboard hardware prototype with relay modules and routed cables on a lab bench',
     artworkKey: 'switchboard',
     links: [],
   },
@@ -379,6 +394,9 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Academic Exploration',
     tier: 'academic',
     year: 'Academic',
+    image: '/src/assets/images/project_quant_amaze_1798830011138.jpg',
+    imageAlt:
+      'Dark walnut study table with precision calculator, curve-sketched notebook, fountain pen, and obsidian chess knights',
     artworkKey: 'quant',
     links: [],
   },

@@ -52,14 +52,14 @@ const SpreadVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
           <span className="w-8" aria-hidden="true" />
         </div>
       )}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0c0d10]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--surface-subtle)]">
         {project.image && !failed ? (
           <img
             src={project.image}
             alt={project.imageAlt || project.title}
             loading="lazy"
             onError={() => setFailed(true)}
-            className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+            className={`w-full h-full object-cover ${host ? 'object-top' : 'object-center'} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]`}
           />
         ) : project.artworkKey ? (
           <ProjectArtwork artworkKey={project.artworkKey} />
@@ -249,13 +249,13 @@ const ProjectGridCard: React.FC<{
           className="text-left cursor-pointer"
           aria-label={`View details for ${project.title}`}
         >
-          <div className="aspect-[16/10] w-full overflow-hidden bg-[#0c0d10]">
+          <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--surface-subtle)]">
             {project.image ? (
               <img
                 src={project.image}
                 alt={project.imageAlt || project.title}
                 loading="lazy"
-                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                className={`w-full h-full object-cover ${liveLink ? 'object-top' : 'object-center'} transition-transform duration-500 group-hover:scale-[1.03]`}
               />
             ) : project.artworkKey ? (
               <ProjectArtwork artworkKey={project.artworkKey} />
@@ -462,9 +462,21 @@ export const Projects: React.FC = () => {
               key={project.id}
               type="button"
               onClick={() => setSelectedProject(project)}
-              className="w-full text-left py-5 px-3 -mx-3 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:bg-[var(--surface-glass)] transition-colors cursor-pointer"
+              data-cursor="view"
+              data-cursor-label="CASE STUDY"
+              className="w-full text-left py-5 px-3 -mx-3 flex flex-col sm:flex-row sm:items-center gap-5 group hover:bg-[var(--surface-glass)] transition-colors cursor-pointer"
             >
-              <div className="max-w-2xl">
+              {project.image && (
+                <div className="relative w-full sm:w-44 aspect-[16/10] shrink-0 overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)]">
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt || project.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                  />
+                </div>
+              )}
+              <div className="flex-1 min-w-0 max-w-2xl">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="font-display text-lg font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                     {project.title}
@@ -477,7 +489,7 @@ export const Projects: React.FC = () => {
                   {project.summary}
                 </p>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] shrink-0" />
+              <ArrowUpRight className="hidden sm:block w-4 h-4 ml-auto text-[var(--text-muted)] group-hover:text-[var(--accent)] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           ))}
         </div>
